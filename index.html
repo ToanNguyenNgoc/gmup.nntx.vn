@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlowMeUp — Universal Links / App Links</title>
+  <meta name="description" content="Trang host Universal Links (iOS) & Android App Links cho GlowMeUp." />
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;line-height:1.5}
+    code,pre{background:#f6f8fa;padding:2px 6px;border-radius:6px}
+    pre{padding:12px;overflow:auto}
+    .card{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:16px 0}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;border:1px solid #111;background:#111;color:#fff;text-decoration:none}
+    .btn.secondary{background:#fff;color:#111}
+    .muted{color:#6b7280}
+    input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #e5e7eb}
+  </style>
+</head>
+<body>
+  <h1>GlowMeUp — Host Universal Links (iOS) & App Links (Android)</h1>
+  <p class="muted">
+    Mục tiêu: khi bấm link HTTPS như <code>https://YOUR_DOMAIN/app?...</code> thì máy sẽ mở thẳng ứng dụng (nếu đã cài).
+    Nếu chưa cài, bạn có thể cho người dùng thấy trang web (hoặc redirect store tùy bạn).
+  </p>
+
+  <div class="card">
+    <h2>1) Thay YOUR_DOMAIN</h2>
+    <p>
+      Deploy folder này lên domain thật của bạn (ví dụ: <code>link.glowmeup.vn</code>).
+      Sau đó thay <code>YOUR_DOMAIN</code> trong hướng dẫn / app config.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>2) Test link</h2>
+    <p>Nhập query (tuỳ chọn) rồi bấm “Mở /app”. Nếu thiết bị đã verify domain, app sẽ mở.</p>
+    <label for="q" class="muted">Query string (ví dụ: <code>?ref=123</code>)</label>
+    <input id="q" placeholder="?ref=123" />
+    <p style="margin-top:12px">
+      <a id="open" class="btn" href="/app">Mở /app</a>
+      <a class="btn secondary" href="/.well-known/apple-app-site-association">AASA</a>
+      <a class="btn secondary" href="/.well-known/assetlinks.json">assetlinks.json</a>
+    </p>
+    <p class="muted">
+      Lưu ý: trên iOS/Android, OS sẽ quyết định mở app hay mở web. Trang này chỉ giúp bạn test đường dẫn.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>3) File quan trọng bạn đang host</h2>
+    <ul>
+      <li><code>/.well-known/apple-app-site-association</code> (iOS Universal Links)</li>
+      <li><code>/.well-known/assetlinks.json</code> (Android App Links)</li>
+      <li><code>/app</code> (đường dẫn bạn whitelist trong AASA + intent-filter)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4) Notes nhanh (cực quan trọng)</h2>
+    <ul>
+      <li>Phải là <b>HTTPS</b>.</li>
+      <li>Không được redirect (301/302) ở các đường dẫn <code>/.well-known/...</code>.</li>
+      <li><code>apple-app-site-association</code> là file <b>không có đuôi</b>.</li>
+      <li>Nên trả về header <code>Content-Type: application/json</code> cho 2 file well-known.</li>
+    </ul>
+  </div>
+
+  <script>
+    const q = document.getElementById("q");
+    const open = document.getElementById("open");
+    function sync(){
+      const qs = (q.value || "").trim();
+      open.href = "/app" + (qs.startsWith("?") ? qs : (qs ? "?" + qs : ""));
+    }
+    q.addEventListener("input", sync);
+    sync();
+  </script>
+</body>
+</html>

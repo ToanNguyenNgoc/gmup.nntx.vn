@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlowMeUp Link</title>
+  <meta name="description" content="Đường dẫn /app để mở GlowMeUp qua Universal Links / App Links." />
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;border:1px solid #111;background:#111;color:#fff;text-decoration:none}
+    .muted{color:#6b7280}
+    code{background:#f6f8fa;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h1>/app</h1>
+  <p class="muted">
+    Nếu Universal Links / App Links đã cấu hình đúng, khi bạn mở URL này trên mobile, hệ điều hành sẽ mở app.
+    Nếu bạn đang thấy trang này, có thể app chưa cài hoặc domain chưa được verify
+  </p>
+
+  <p><b>URL hiện tại:</b> <code id="u"></code></p>
+
+  <p>
+    <a class="btn" id="store" href="#">Tải / Mở app</a>
+  </p>
+
+  <p class="muted">
+    Nút bên trên chỉ là fallback bằng web store (để người dùng tự bấm). Nếu bạn muốn tự redirect store khi không mở được app,
+    bạn có thể tự thêm logic theo nhu cầu.
+  </p>
+
+  <script>
+    const iosStore = "https://apps.apple.com/us/app/glowmeup/id6748974475";
+    const androidStore = "https://play.google.com/store/apps/details?id=com.myspa.glowmeup";
+    const ua = navigator.userAgent || "";
+    const isAndroid = /android/i.test(ua);
+    document.getElementById("u").textContent = location.href;
+
+    const store = document.getElementById("store");
+    store.href = isAndroid ? androidStore : iosStore;
+    store.textContent = isAndroid ? "Mở CH Play" : "Mở App Store";
+  </script>
+</body>
+</html>

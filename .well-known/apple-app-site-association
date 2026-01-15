@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "MUN2XFY4Z6.com.myspa.glowmeup",
+        "paths": [
+          "/app/*"
+        ]
+      }
+    ]
+  }
+}
